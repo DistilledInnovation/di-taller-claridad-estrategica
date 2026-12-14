@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claridad estratégica · Taller 2 de planeación con IA · Distilled Innovation</title>
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<meta name="description" content="Segundo taller de Distilled Innovation con los gerentes de TRONEX: de los acuerdos de la sesión 1 a los aportes de cada gerencia y a los OKR del primer trimestre, con conversación y con IA.">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/taller.css">
+<link rel="stylesheet" href="assets/claridad.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" id="menu-btn"><i data-lucide="menu" class="li"></i></button>
+  <span class="tb-title" id="tb-title">Claridad estratégica</span>
+  <button class="tb-ficha ficha-open" aria-label="Ficha de planeación" title="Ficha de planeación"><i data-lucide="clipboard-list" class="li"></i></button>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar">
+  <div class="brand"><img class="mono-img" src="assets/brand/monogram-white.png" alt="Distilled Innovation"><div><b>Claridad estratégica</b><small>Taller 2 · Distilled Innovation</small></div></div>
+  <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><span id="ptext">0 de 7 bloques completados</span></div>
+  <button class="side-ficha ficha-open" id="ficha-side"><i data-lucide="clipboard-list" class="li"></i><span>Ficha de planeación</span></button>
+  <nav id="nav">
+    <a href="#inicio"><span class="n"><i data-lucide="house" class="li"></i></span>Inicio</a>
+    <div class="sep"><i class="sd" style="--c:#00FFCC"></i>Entender</div>
+    <a href="#b0" data-mod="b0"><span class="n">0</span>Apertura y agenda</a>
+    <a href="#b1" data-mod="b1"><span class="n">1</span>Los acuerdos de la sesión 1</a>
+    <a href="#b2" data-mod="b2"><span class="n">2</span>La claridad hasta hoy</a>
+    <div class="sep"><i class="sd" style="--c:#469DE6"></i>Aportar</div>
+    <a href="#b3" data-mod="b3"><span class="n">3</span>Cómo aporto (sin IA)</a>
+    <a href="#b4" data-mod="b4"><span class="n">4</span>Hoja de ruta Q1 de mi área</a>
+    <div class="sep"><i class="sd" style="--c:#FECB28"></i>Desplegar</div>
+    <a href="#b5" data-mod="b5"><span class="n">5</span>OKR hasta la última persona</a>
+    <a href="#b6" data-mod="b6"><span class="n">6</span>Seguimiento y cierre</a>
+    <div class="sep"><i class="sd" style="--c:#BCF8FF"></i>Consultar</div>
+    <a href="#fundamentos"><span class="n"><i data-lucide="book-open" class="li"></i></span>Fundamentos y casos</a>
+    <a href="#kit"><span class="n"><i data-lucide="wrench" class="li"></i></span>Caja de herramientas</a>
+  </nav>
+  <div class="foot">distilledinnovation.co</div>
+</aside>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <canvas id="scene-hero"></canvas>
+  <div class="logo"><img src="assets/brand/logo-white.png" alt="Distilled Innovation®"></div>
+  <div class="content">
+    <span class="eyebrow">Taller 2 · Gerentes TRONEX · 8:00 a 12:00</span>
+    <h1><span class="underline">Claridad</span><br><span class="mint">estratégica</span></h1>
+    <p>La sesión 1 la llevaron los líderes de <b>Industrial</b> y <b>Consumo Masivo</b>: cada uno aportó la MEGA de su vertical en <b>cuatro focos</b>, y hoy esa es la única claridad estratégica que comparte todo el equipo corporativo. La sesión 2 la llevan <b>los demás gerentes</b>: sus aportes, sus reflexiones y su liderazgo corporativo, articulados con un lenguaje común y bajados a <b>OKR del primer trimestre</b> con sus equipos.</p>
+    <div class="cta">
+      <a class="btn yellow" href="#b0">Empezar el taller →</a>
+      <a class="btn ghost" href="#b1">Ver los acuerdos de la sesión 1</a>
+    </div>
+    <div class="stats">
+      <div><b>4</b><span>focos hacia la MEGA</span></div>
+      <div><b>2</b><span>verticales con MEGA clara</span></div>
+      <div><b id="nprompts">25</b><span>prompts y agentes</span></div>
+      <div><b>Q1</b><span>compromisos por área y persona</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" height="90" width="100%"><path d="M0 60 C360 0 720 120 1440 40 V120 H0Z" fill="#BCF8FF" opacity=".35"/><path d="M0 80 C400 30 900 120 1440 70 V120 H0Z" fill="#fff"/></svg>
+</header>
+
+<!-- ================= B0 ================= -->
+<section class="mod" id="b0" data-mod="b0">
+<div class="wrap">
+  <span class="eyebrow">Bloque 0 · 8:00 · 15 minutos</span>
+  <h2>Apertura: de la claridad a <span class="oval">la articulación</span></h2>
+  <p class="lead">Hay una sola claridad: la MEGA que aportaron los líderes de Industrial y Consumo Masivo en la sesión 1, y todo el equipo corporativo la conoce. Hoy la sesión es de los demás gerentes: cada uno dice cómo aporta desde su gerencia y desde el liderazgo corporativo que asume, cómo se articula con los otros y cómo lo lleva hasta la última persona de su equipo.</p>
+
+  <div class="goals3">
+    <div class="g3c" style="--c:#00FFCC"><span>1</span><h4>Un lenguaje común</h4><p>Las mismas palabras para lo mismo: MEGA, hito, meta, métrica, OKR, compromiso. Y los acuerdos de cada vertical leídos igual por todos.</p></div>
+    <div class="g3c" style="--c:#469DE6"><span>2</span><h4>Gerencias articuladas</h4><p>Cada gerencia sabe cómo aporta, desde sus procesos y su liderazgo corporativo, y qué necesita de las demás. Un mapa de quién es dueño y quién contribuye en cada foco.</p></div>
+    <div class="g3c" style="--c:#FECB28"><span>3</span><h4>OKR del primer trimestre</h4><p>Cada gerente sale con su hoja de ruta Q1 y los compromisos de su equipo, hasta la última persona, con seguimiento disciplinado.</p></div>
+  </div>
+
+  <h3 style="margin-top:44px">Agenda · 8:00 a 12:00</h3>
+  <div class="agenda" id="agenda"></div>
+  <p class="muted" style="font-size:13px">3 h 45 min de trabajo y un descanso de 15 minutos. El facilitador puede ajustar los bloques; cada ejercicio tiene su temporizador.</p>
+
+  <h3 style="margin-top:44px">Cómo trabajamos hoy: conversar, reflexionar, usar la IA</h3>
+  <div class="grid g3">
+    <div class="card"><div class="ic"><i data-lucide="presentation" class="li"></i></div><h4>Hoy llevan la sesión los gerentes</h4><p>La sesión 1 fue de los líderes de vertical. Esta es de las demás gerencias: ellas presentan, reflexionan y proponen. Los líderes de vertical escuchan y validan.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="messages-square" class="li"></i></div><h4>Conversación sin IA</h4><p>Cada gerente responde "¿qué entendí y cómo me comprometo?" frente al grupo. La IA espera.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="sparkles" class="li"></i></div><h4>IA en paralelo, por área</h4><p>Cada gerente usa los prompts de su área para armar su hoja de ruta Q1 y bajarla a su equipo.</p></div>
+  </div>
+
+  <h3 style="margin-top:44px">Funciona con la herramienta que ya usan</h3>
+  <div class="tools-ai">
+    <div class="tai"><h4><i data-lucide="square-stack" class="li h"></i>Microsoft Copilot</h4><ul><li>Usa Copilot con tu <b>cuenta de trabajo</b>, que es la que protege los datos de la empresa.</li><li>Adjunta el Excel o el documento y pega el prompt debajo.</li><li>El agente de hoja de ruta se crea en <b>Crear agente</b>, si tu licencia lo incluye.</li></ul></div>
+    <div class="tai"><h4><i data-lucide="message-square" class="li h"></i>ChatGPT</h4><ul><li>Usa la versión empresarial o de equipo si la organización la tiene.</li><li>Crea un <b>Proyecto</b> con la ficha de planeación como archivo.</li><li>El agente se crea como un GPT con las instrucciones del kit.</li></ul></div>
+    <div class="tai"><h4><i data-lucide="sparkles" class="li h"></i>Claude</h4><ul><li>Crea un <b>Proyecto</b> y pega la ficha en el conocimiento del proyecto.</li><li>Pide tablas; Claude puede analizar archivos de Excel.</li><li>El agente se usa como instrucciones del proyecto.</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:36px">Tres reglas para todo el taller</h3>
+  <div class="grid g3">
+    <div class="card teal"><h4>Primero conversamos</h4><small style="color:#cfe7ec">La IA entra después de que cada uno dijo, con sus palabras, qué entendió y a qué se compromete.</small></div>
+    <div class="card teal"><h4>Solo con nuestros datos</h4><small style="color:#cfe7ec">Si falta un dato, la IA lo marca como POR DEFINIR. Ninguna cifra inventada llega a un OKR.</small></div>
+    <div class="card teal"><h4>Cada compromiso mueve una meta</h4><small style="color:#cfe7ec">Si no se puede explicar qué meta de la vertical mueve, no es un compromiso: es una actividad.</small></div>
+  </div>
+
+  <h3 style="margin-top:44px">Primer ejercicio: la ficha de planeación</h3>
+  <p>Es el contexto que la IA necesita: verticales, cuatro focos, MEGA y acuerdos de la sesión 1. Ábranla en <b>"Ficha de planeación"</b> y usen <b>"Usar ficha TRONEX"</b>. El sitio la inserta sola en cada prompt, junto con el tablero, su área y sus compromisos. Todo se guarda solo en este navegador.</p>
+  <div class="kit"><div class="prompts" data-ids="reglas-ia-claridad,ficha-claridad"></div>
+  <div class="acts-row"><button class="btn primary sm" data-timer="10">Empezar 10 minutos</button><button class="btn line sm ficha-open">Abrir la ficha de planeación</button></div></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="b0">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B1 ================= -->
+<section class="mod dark" id="b1" data-mod="b1">
+<div class="wrap">
+  <span class="eyebrow">Bloque 1 · 8:15 · 30 minutos</span>
+  <h2>Los acuerdos de la sesión 1: <span class="mint">en qué línea estamos</span></h2>
+  <p class="lead" style="color:#cfe7ec">La MEGA de cada vertical la aportaron sus líderes en la sesión 1 y ya es de dominio de todo el equipo. Este bloque la repasa rápido, como punto de partida común, y fija el lenguaje que nos faltó para articularnos. No se vuelve a discutir: se usa.</p>
+
+  <h3 style="margin-top:36px">Lo que cambió en la sesión 1</h3>
+  <div class="grid g3">
+    <div class="card"><div class="ic"><i data-lucide="target" class="li"></i></div><h4>Cuatro focos, no cinco</h4><p><b>Enfoque de largo plazo</b> salió como pilar: el largo plazo es la MEGA misma. Quedan Rentabilidad, Sostenibilidad, Sistemas y procesos, y Personas.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="compass" class="li"></i></div><h4>Visiones realineadas</h4><p>Los líderes de Industrial y Consumo Masivo aportaron la MEGA de su vertical, con visiones ajustadas y nuevas renuncias. Es una sola claridad para todos.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="book-a" class="li"></i></div><h4>Lenguaje común</h4><p>Usábamos las mismas palabras para cosas distintas. Hoy fijamos el glosario antes de conversar.</p></div>
+  </div>
+
+  <h3 style="margin-top:40px">Lenguaje común: de la MEGA al compromiso de cada persona</h3>
+  <div class="chain" id="chain"></div>
+  <div class="gloss" id="gloss"></div>
+  <div class="kit"><div class="prompts" data-ids="lenguaje-comun"></div></div>
+
+  <div class="tool" id="tab" style="background:#fff;color:var(--ink)">
+    <span class="tag">Herramienta · Tablero de MEGA e hitos</span>
+    <h3>MEGA 2030 e hitos por vertical, en los cuatro focos</h3>
+    <p class="muted">Precargado con lo acordado en la sesión 1. Los años intermedios están abiertos: anótenlos a medida que se acuerden. Cada celda se guarda sola y entra a los prompts.</p>
+    <div class="seg" id="tab-v"></div>
+    <div class="tab-grid" id="tab-grid"></div>
+    <div class="acts-row"><button class="btn primary sm" id="tab-copy">Copiar con el prompt de síntesis</button><button class="btn line sm" id="tab-hitos">Copiar con el prompt de hitos por completar</button><button class="btn line sm" id="tab-reset">Restaurar acuerdos de la sesión 1</button></div>
+  </div>
+  <div class="callout y" style="color:var(--ink)"><b>Sostenibilidad</b> tiene tres dimensiones: económica, social y ambiental. La sesión 1 se concentró en la <b>económica</b> (ventas y financiación). <b>Sistemas y procesos</b> salió con tres hitos 2027 ligados a la internacionalización; validen en qué vertical aplica cada uno.</div>
+
+  <h3 style="margin-top:40px">Conversación <small class="tmin">10 min</small></h3>
+  <div class="grid g3">
+    <div class="card talk"><span class="pill y">Pregunta 1</span><h4>¿Lo decimos igual?</h4><p>Cada gerente explica en una frase la MEGA de una vertical. ¿Usamos las mismas palabras? Donde no, ajustamos el glosario.</p></div>
+    <div class="card talk"><span class="pill y">Pregunta 2</span><h4>¿Qué renuncia les cuesta más?</h4><p>Una renuncia que no duele no es renuncia. ¿Cuál cambia el trabajo de su gerencia?</p></div>
+    <div class="card talk"><span class="pill y">Pregunta 3</span><h4>¿Dónde están los vacíos?</h4><p>¿Qué celdas del tablero hay que llenar primero para que el primer trimestre tenga sentido?</p></div>
+  </div>
+  <div class="kit"><div class="prompts" data-ids="sintesis-sesion-1,hitos-por-completar,coherencia-escalera"></div>
+  <div class="acts-row"><button class="btn yellow sm" data-timer="10">Empezar 10 minutos</button></div></div>
+
+  <div class="complete"><button class="btn yellow mark" data-mod="b1">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B2 ================= -->
+<section class="mod" id="b2" data-mod="b2">
+<div class="wrap">
+  <span class="eyebrow">Bloque 2 · 8:45 · 15 minutos</span>
+  <h2>La claridad hasta hoy: <span class="oval">lo que dijo la IA</span></h2>
+  <p class="lead">Recordamos, en voz alta y con el lenguaje que acabamos de acordar, la síntesis de cada vertical que construimos en la sesión 1: en qué negocios queremos estar y por qué, por qué nos prefieren los clientes, a qué renunciamos y qué métricas, metas e hitos acordamos. Es el texto sobre el que cada gerente va a responder en el bloque 3.</p>
+
+  <div class="tool" id="clar">
+    <span class="tag">Herramienta · Claridad por vertical</span>
+    <h3>La estrategia de cada vertical, en tres preguntas</h3>
+    <p class="muted">Peguen lo que dijo la IA en la sesión 1 o escríbanlo con las palabras que acordamos. Se inserta en los prompts.</p>
+    <div class="clar-grid" id="clar-grid"></div>
+    <div class="acts-row"><button class="btn primary sm" id="clar-copy">Copiar con el prompt de claridad estratégica</button><button class="btn line sm" data-timer="15">Empezar 15 minutos</button></div>
+  </div>
+  <div class="prompts" data-ids="claridad-estrategica,por-que-nos-prefieren,preguntas-conversacion"></div>
+
+  <div class="callout"><b>Cómo leerlo:</b> uno lee, los demás escriben en una hoja tres cosas: lo que entendieron, lo que les sorprendió y lo que todavía no ven claro. Esas notas son la entrada del bloque 3.</div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="b2">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B3 ================= -->
+<section class="mod tint" id="b3" data-mod="b3">
+<div class="wrap">
+  <span class="eyebrow">Bloque 3 · 9:00 · 45 minutos · sin IA</span>
+  <h2>¿Qué entendiste y <span class="oval">cómo te comprometes?</span></h2>
+  <p class="lead">Este bloque lo llevan los gerentes. Ronda de conversación sin pantallas: cada uno responde, desde su gerencia y desde el liderazgo corporativo que asume, cómo va a aportar a las metas de Industrial y de Consumo Masivo y qué necesita de las demás gerencias. Los líderes de vertical escuchan, validan y repreguntan: aquí es donde nos articulamos.</p>
+
+  <div class="steps3">
+    <div><span>1</span><h4>Qué entendí</h4><p>La estrategia en tres frases, con mis palabras. Si no puedo, pregunto.</p></div>
+    <div><span>2</span><h4>Cómo aporto</h4><p>En cada foco y vertical: desde mis procesos y desde el tema que lidero para toda la compañía.</p></div>
+    <div><span>3</span><h4>A qué me comprometo</h4><p>Resultados, no actividades. Lo que necesito de otros y a qué renuncio.</p></div>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:10px">Formato sugerido: 3 minutos por gerente y 2 de preguntas. Con 8 gerentes, 40 minutos.</p>
+  <div class="acts-row"><button class="btn primary sm" data-timer="30">Empezar 30 minutos</button><button class="btn line sm" data-timer="45">Empezar 45 minutos</button><button class="btn line sm" data-timer="60">Empezar 60 minutos</button></div>
+
+  <div class="tool" id="comp">
+    <span class="tag">Herramienta · Mi compromiso</span>
+    <h3>Mis notas de la conversación</h3>
+    <p class="muted">Cada gerente lo llena en su computador durante o después de su turno. Es la entrada de su hoja de ruta Q1.</p>
+    <div class="row">
+      <div><label for="c-ger">Mi gerencia</label><input type="text" id="c-ger" placeholder="Ej.: Gerencia de Cadena de Abastecimiento"></div>
+      <div><label for="c-lid">Liderazgo corporativo que asumo</label><input type="text" id="c-lid" placeholder="Ej.: Internacionalización, datos, cultura, caja…"></div>
+    </div>
+    <label for="c-ent">Lo que entendí de la estrategia (tres frases)</label><textarea id="c-ent" rows="3"></textarea>
+    <div class="comp-pil" id="c-pil"></div>
+    <label for="c-com">A qué me comprometo (resultados, no actividades)</label><textarea id="c-com" rows="3" placeholder="Ej.: Reducir los días de inventario de Industrial de X a Y al 31 de marzo"></textarea>
+    <div class="row">
+      <div><label for="c-nec">Lo que necesito de otras gerencias</label><textarea id="c-nec" rows="2"></textarea></div>
+      <div><label for="c-ren">A qué renuncio</label><textarea id="c-ren" rows="2"></textarea></div>
+    </div>
+    <div class="acts-row"><button class="btn primary sm" id="c-copy">Copiar con el prompt para ordenar mis notas</button></div>
+  </div>
+
+  <div class="tool" id="aportes">
+    <span class="tag">Herramienta · Mapa de aportes</span>
+    <h3>¿Qué gerencias mueven cada foco y cómo se articulan?</h3>
+    <p class="muted">Haz clic en una celda para cambiarla: vacío → <b>C</b> contribuye → <b>D</b> dueño. Cada foco necesita un dueño y varias gerencias que contribuyan. Agrega las gerencias y los liderazgos corporativos que estén en la sala.</p>
+    <div class="row"><div style="grid-column:1/-1"><label for="k-name">Gerencia o liderazgo corporativo</label><input type="text" id="k-name" placeholder="Ej.: Gestión del Talento"></div></div>
+    <div class="acts-row"><button class="btn primary sm" id="k-add">Agregar</button><button class="btn line sm" id="k-copy">Copiar el mapa con el prompt de revisión</button><button class="btn line sm" id="k-reset">Restaurar ejemplo</button></div>
+    <div class="tblwrap"><table class="tbl kmat" id="k-tbl"></table></div>
+    <div class="ksum" id="k-sum"></div>
+  </div>
+  <div class="prompts" data-ids="ordenar-compromiso,mapa-de-aportes"></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="b3">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B4 ================= -->
+<section class="mod" id="b4" data-mod="b4">
+<div class="wrap">
+  <span class="eyebrow">Bloque 4 · 10:00 · 70 minutos · IA en paralelo</span>
+  <h2>La hoja de ruta Q1 de <span class="oval">mi área</span></h2>
+  <p class="lead">Cada gerente trabaja en paralelo con sus propios prompts. Elige su área: el sitio carga su propósito, subprocesos e indicadores del mapa de procesos y las preguntas propias del área. La IA propone los compromisos del primer trimestre, con métricas y tareas para el equipo y los jefes directos.</p>
+
+  <div class="tool" id="area">
+    <span class="tag">Herramienta · Mi área</span>
+    <h3>Elige tu área o proceso</h3>
+    <div class="area-chips" id="a-chips"></div>
+    <div class="area-card" id="a-card"></div>
+    <div class="row">
+      <div><label for="a-eq">Mi equipo (roles y número de personas)</label><textarea id="a-eq" rows="2" placeholder="Ej.: 2 jefes, 4 analistas, 12 operarios, 1 auxiliar"></textarea></div>
+      <div><label for="a-ln">Líneas base que ya tengo</label><textarea id="a-ln" rows="2" placeholder="Ej.: asertividad del pronóstico 78 % (nov.)"></textarea></div>
+    </div>
+    <div class="acts-row"><button class="btn primary sm" id="a-copy">Copiar mi hoja de ruta Q1 (prompt principal)</button><button class="btn line sm" id="a-imp">Copiar la cadena de impacto</button><button class="btn line sm" data-timer="25">Empezar 25 minutos</button></div>
+  </div>
+  <div class="prompts" data-ids="hoja-ruta-q1,impacto-en-resultados,okr-q1-area"></div>
+
+  <h3 style="margin-top:44px">Conversación en parejas <small class="tmin">10 min</small></h3>
+  <div class="grid g2">
+    <div class="card talk"><span class="pill y">Pareja</span><h4>Intercambien hojas de ruta con el área de la que más dependen</h4><p>¿Lo que me comprometo necesita algo que tú no tienes en tu plan? Ajusten antes de seguir.</p></div>
+    <div class="card talk"><span class="pill y">Prueba</span><h4>¿Se nota en la meta de la vertical?</h4><p>Si los dos cumplen todo, ¿qué meta del tablero se mueve y cuánto? Si no se nota, falta algo.</p></div>
+  </div>
+
+  <div class="tool" id="okr">
+    <span class="tag">Herramienta · OKR Q1 de mi área</span>
+    <h3>Pasa en limpio los OKR del trimestre</h3>
+    <p class="muted">Entre 1 y 3 objetivos, cada uno con 2 a 4 resultados clave con meta al 31 de marzo. Se guarda en este navegador y entra a los prompts del despliegue.</p>
+    <div class="o-new">
+      <b class="o-new-t">Nuevo objetivo</b>
+      <div class="row">
+        <div><label for="o-pil">Foco</label><select id="o-pil"></select></div>
+        <div><label for="o-vert">Vertical</label><select id="o-vert"><option>Ambas</option><option>Industrial</option><option>Consumo Masivo</option></select></div>
+        <div><label for="o-hito">Meta o hito al que aporta</label><select id="o-hito"></select></div>
+      </div>
+      <label for="o-txt">Objetivo (cualitativo, sin números)</label><input type="text" id="o-txt" placeholder="Ej.: Tener el inventario que el cliente necesita sin atrapar caja">
+      <div class="acts-row"><button class="btn primary sm" id="o-add">Agregar objetivo</button></div>
+    </div>
+    <div class="o-list" id="o-list"></div>
+    <div class="hchk" id="o-chk"></div>
+    <div class="acts-row"><button class="btn primary sm" id="o-rev">Copiar mis OKR con el prompt de revisión</button><button class="btn line sm" id="o-copy">Copiar solo los OKR</button><button class="btn line sm" data-timer="20">Empezar 20 minutos</button></div>
+  </div>
+  <div class="prompts" data-ids="revisar-q1,agente-hoja-ruta"></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="b4">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B5 ================= -->
+<section class="mod" id="b5" data-mod="b5">
+<div class="wrap">
+  <span class="eyebrow">Bloque 5 · 11:10 · 30 minutos</span>
+  <h2>OKR hasta <span class="oval">la última persona</span></h2>
+  <p class="lead">La estrategia se cumple cuando cada persona sabe qué le toca el lunes. Cada gerente baja sus OKR a sus jefes directos y equipos, hasta los cargos operativos y de apoyo, con una métrica que cada uno controla.</p>
+
+  <div class="stage tall" id="stage-cascada">
+    <canvas id="scene-cascada"></canvas>
+    <div class="hud"><b>Visualización 3D</b><div style="font-size:14px;margin-top:4px">Los compromisos bajan; los resultados suben</div></div>
+    <div class="ctrls" id="cascada-ctrls"></div>
+    <div class="panel" id="cascada-panel"></div>
+  </div>
+
+  <h3 style="margin-top:40px">Cuatro niveles, una lógica</h3>
+  <div class="levels" id="levels"></div>
+
+  <div class="tool" id="desp">
+    <span class="tag">Herramienta · Compromisos de mi equipo</span>
+    <h3>Un compromiso y una métrica por rol</h3>
+    <p class="muted">Una fila por rol o persona. Si un rol no aporta a ningún resultado clave, la conversación es por qué.</p>
+    <div class="desp-grid" id="d-grid"></div>
+    <div class="acts-row"><button class="btn line sm" id="d-add">Agregar rol</button><button class="btn primary sm" id="d-ai">Copiar con el prompt de despliegue</button><button class="btn line sm" id="d-op">Copiar con el prompt de cargos operativos</button><button class="btn line sm" data-timer="20">Empezar 20 minutos</button></div>
+  </div>
+  <div class="prompts" data-ids="despliegue-personas,compromisos-operativos,conversacion-1a1,mensaje-equipo"></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="b5">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= B6 ================= -->
+<section class="mod dark" id="b6" data-mod="b6">
+<div class="wrap">
+  <img class="m8-logo" src="assets/brand/logo-white.png" alt="Distilled Innovation®">
+  <span class="eyebrow">Bloque 6 · 11:40 · 20 minutos</span>
+  <h2>Seguimiento con disciplina y <span class="mint">cierre</span></h2>
+  <p class="lead" style="color:#cfe7ec">Los OKR se cumplen por el ritmo, no por el documento. Acordamos cómo se revisan, ciclo a ciclo, empezando por el primer trimestre, y compilamos el documento de claridad estratégica de la sesión.</p>
+
+  <div class="rhythm" id="rhythm"></div>
+  <div class="callout" style="color:var(--ink)"><b>Semáforo:</b> avance = (real − base) ÷ (meta − base), comparado con lo esperado a la fecha. Verde ≥ 95 %; amarillo 80 a 95 %; rojo &lt; 80 %. Un rojo se reporta de inmediato, con diagnóstico en 5 días hábiles y plan en 10.</div>
+  <div class="kit"><div class="prompts" data-ids="ritual-semanal,informe-mensual,protocolo-rojo,cierre-q1"></div></div>
+
+  <div class="tool" id="doc" style="background:#fff;color:var(--ink)">
+    <span class="tag">Herramienta · Documento de claridad</span>
+    <h3>Compromisos de la sesión</h3>
+    <div class="cm-grid" id="cm-grid"></div>
+    <div class="acts-row"><button class="btn line sm" id="cm-add">Agregar compromiso</button></div>
+    <h3 style="margin-top:22px">Borrador del documento de claridad estratégica</h3>
+    <pre class="out doc-out" id="doc-out"></pre>
+    <div class="acts-row"><button class="btn primary sm" id="doc-copy">Copiar el borrador</button><button class="btn line sm" id="doc-ai">Copiar con el prompt para redactarlo</button><button class="btn line sm" id="doc-print">Imprimir o guardar PDF</button></div>
+  </div>
+
+  <h3 style="margin-top:46px">Distilled Innovation acompaña el despliegue</h3>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="svc"><span class="lvl">Áreas y equipos</span><h4>Sesiones de OKR</h4><p style="font-size:14px">Acompañamos a cada gerencia a bajar sus OKR con su equipo, con el agente de hoja de ruta.</p></div>
+    <div class="svc"><span class="lvl">Equipo directivo</span><h4>Cierre de trimestre</h4><p style="font-size:14px">Revisión trimestral: qué se cumplió, qué aprendimos y los OKR del siguiente ciclo.</p></div>
+    <div class="svc"><span class="lvl">Organización</span><h4>IA en el seguimiento</h4><p style="font-size:14px">Agentes y prompts para el informe mensual y la preparación de comités.</p></div>
+  </div>
+  <div class="card" style="margin-top:30px;border:2px solid var(--yellow);display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><h3 style="margin:0 0 6px">¿Seguimos con el primer trimestre?</h3><p style="margin:0" class="muted">Conversemos sobre las sesiones con cada gerencia y el cierre del Q1.</p></div>
+    <a class="btn yellow" href="mailto:contacto@distilledinnovation.co?subject=Taller%20de%20claridad%20estrat%C3%A9gica">Escribir a Distilled</a>
+    <a class="btn ghost" href="https://distilledinnovation.co" target="_blank" rel="noopener">distilledinnovation.co</a>
+  </div>
+  <div class="kit"><div class="prompts" data-ids="documento-claridad"></div></div>
+
+  <div class="complete"><button class="btn yellow mark" data-mod="b6">Marcar bloque como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= FUNDAMENTOS ================= -->
+<section class="mod tint" id="fundamentos">
+<div class="wrap">
+  <span class="eyebrow">Fundamentos y casos</span>
+  <h2>En qué se apoya <span class="oval">el método</span></h2>
+  <p class="lead">Pocas referencias, elegidas porque sustentan una decisión concreta del taller. Cada una dice qué se hizo, qué práctica respalda y su fuente.</p>
+  <div id="case-groups"></div>
+  <p class="muted" style="font-size:13px;margin-top:30px">Fuentes enlazadas en cada caso. Revisado en diciembre de 2026.</p>
+</div>
+</section>
+
+<!-- ================= KIT ================= -->
+<section class="mod" id="kit">
+<div class="wrap">
+  <span class="eyebrow">Caja de herramientas</span>
+  <h2>Todo lo del taller, <span class="oval">en un lugar</span></h2>
+  <p class="lead">Plantillas para imprimir, guía del facilitador y todos los prompts, para repetir el ejercicio con cada equipo y cada trimestre.</p>
+  <div class="grid g3 files" id="kit-files"></div>
+  <h3 style="margin-top:40px"><i data-lucide="hard-drive-download" class="li h"></i>Guardar o trasladar el trabajo de la sesión</h3>
+  <p>Todo lo que escriben se guarda solo en este navegador. Para pasarlo a otro computador, exporten la sesión y luego impórtenla allá. Con "Importar sesión" también se cargan los datos que comparta el facilitador.</p>
+  <div class="acts-row"><button class="btn primary sm" id="ses-export">Exportar sesión (.json)</button><label class="btn line sm" for="ses-import">Importar sesión</label><input type="file" id="ses-import" accept=".json,application/json" hidden><button class="btn line sm" id="ses-clear">Borrar todo</button></div>
+  <h3 style="margin-top:40px"><i data-lucide="message-square" class="li h"></i>Sistema de prompts</h3>
+  <input class="search" id="kit-search" placeholder="Buscar prompts y agentes… (ej.: OKR, equipo, semanal)">
+  <div class="filters" id="kit-filters"></div>
+  <div id="kit-list"></div>
+</div>
+</section>
+
+<footer class="site">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><img class="foot-logo" src="assets/brand/logo-white.png" alt="Distilled Innovation®"><br>Tus aliados estratégicos para el crecimiento sostenible de tus negocios.<br>Fuentes: Doerr (2018), <i>Measure What Matters</i>; Google, guía de OKR; Dell'Acqua y otros (HBS, 2023).</div>
+    <div><a href="https://distilledinnovation.github.io/di-taller-metas-ia/">Taller 1: Metas que se cumplen</a> · <a href="https://distilledinnovation.co">distilledinnovation.co</a> · <a href="#" data-gh="">GitHub</a></div>
+  </div>
+</footer>
+</main>
+
+<div class="drawer" id="drawer">
+  <header><b>Ficha de planeación</b><button id="drawer-x" aria-label="Cerrar">×</button></header>
+  <div class="in">
+    <p style="font-size:14px">Pega aquí la ficha o usa la ficha TRONEX. Se guarda solo en este navegador y se inserta automáticamente al copiar los prompts que la piden.</p>
+    <textarea id="ficha-txt"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary sm" id="ficha-save">Guardar</button><button class="btn line sm" id="ficha-tpl">Usar ficha TRONEX</button><button class="btn line sm" id="ficha-del">Borrar</button></div>
+    <h4 style="margin:22px 0 6px;color:var(--teal)">Nombres de la sesión</h4>
+    <p style="font-size:13px;margin:0 0 8px" class="muted">Se usan en las herramientas y en el documento.</p>
+    <div class="names" id="names"></div>
+    <div class="callout y" style="font-size:13px">Usen la herramienta de IA aprobada por la empresa, con la cuenta de trabajo. No incluyan datos personales.</div>
+  </div>
+</div>
+<div class="timer" id="timer" hidden><span id="timer-t">10:00</span><button id="timer-x" aria-label="Detener temporizador"><i data-lucide="x" class="li"></i></button></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/prompts.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/casos.js"></script>
+<script src="assets/areas.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scenes.js"></script>
+</body>
+</html>
