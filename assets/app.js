@@ -33,15 +33,17 @@
 
   /* ---------- Tablero de MEGA e hitos ---------- */
   const YEARS = ['2027', '2028', '2029', '2030'];
-  const SIS27 = 'Mapa de conocimiento tributario en países de expansión\nProceso de acompañamiento de internacionalización\nBlindaje tributario\n(Acordado en la sesión 1; validar en qué vertical aplica)';
+  const SIS27 = 'Mapa de conocimiento tributario en los países de expansión\nProceso de acompañamiento a la internacionalización\nBlindaje tributario\n(Hitos corporativos de internacionalización, acordados en la sesión 1)';
   const TAB_DEF = {
     '0-0-m': 'Utilidad operacional y utilidad neta sobre ventas', '0-0-2030': 'Operacional 12 % · neta 5 %',
     '1-0-m': 'Utilidad operacional y utilidad neta sobre ventas', '1-0-2030': 'Operacional 12 % · neta 10 %',
-    '0-1-m': 'Sostenibilidad económica: ventas y financiación', '0-1-2030': 'Ventas USD 35 M · financiación USD 5 M',
-    '1-1-m': 'Sostenibilidad económica: ventas y financiación', '1-1-2030': 'Ventas COP 250.000 M (≈ USD 70 M) · financiación ≈ USD 3 M',
+    '0-1-m': 'Sostenibilidad económica: ventas y financiación (social y ambiental, sin meta todavía)', '0-1-2030': 'Ventas USD 35 M · financiación USD 5 M',
+    '1-1-m': 'Sostenibilidad económica: ventas y financiación (social y ambiental, sin meta todavía)', '1-1-2030': 'Ventas USD 70 M · financiación USD 10 M',
     '0-2-2027': SIS27, '1-2-2027': SIS27
   };
   let tab = store.get('tab', clone(TAB_DEF));
+  // migra los valores de la primera versión del sitio
+  Object.entries({ '1-1-2030': 'financiación ≈ USD 3 M', '0-2-2027': 'validar en qué vertical', '1-2-2027': 'validar en qué vertical', '0-1-m': 'ventas y financiación', '1-1-m': 'ventas y financiación' }).forEach(([k, old]) => { if ((tab[k] || '').includes(old) && !(tab[k] || '').includes('sin meta')) tab[k] = TAB_DEF[k]; });
   let tabV = 0;
   const cell = (v, p, k) => (tab[`${v}-${p}-${k}`] || '').trim();
   const renderTab = () => {
@@ -71,7 +73,13 @@
 
   /* ---------- Claridad por vertical ---------- */
   const CLQ = [['neg', 'En qué negocios queremos estar y por qué'], ['pref', 'Por qué nos prefieren los clientes'], ['ren', 'A qué renunciamos']];
-  const clar = store.get('clar', {});
+  const CLAR_DEF = {
+    '0-neg': 'Crear soluciones como servicio (solutions as a service). En los modelos financieros se espera llegar a 40 % de ventas en soluciones integrales y 15 % en ventas internacionales.',
+    '0-pref': 'Conocimiento técnico y del sector: atraer y retener talento muy especializado. POR AFINAR con el grupo.',
+    '1-neg': 'Más presencia en hard discount e internacionalización de los mercados, apoyadas en sistemas, logística y acercamiento con las personas.',
+    '1-pref': 'POR AFINAR con el grupo.'
+  };
+  const clar = store.get('clar', { ...CLAR_DEF });
   $('#clar-grid').innerHTML = [0, 1].map(v => `<div class="clar-v"><h4>${esc(vn(v))}</h4>${CLQ.map(([k, t]) => `<label for="cl-${v}-${k}">${t}</label><textarea id="cl-${v}-${k}" data-k="${v}-${k}" rows="3"></textarea>`).join('')}</div>`).join('');
   const paintClar = () => $$('#clar-grid textarea').forEach(t => { t.value = clar[t.dataset.k] || ''; });
   $('#clar-grid').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { clar[t.dataset.k] = t.value; store.set('clar', clar); paintDoc(); } });
@@ -292,8 +300,10 @@ ${cm.filter(c => c.a.trim()).map(c => `- ${c.a.trim()} · ${c.r.trim() || 'respo
    Lógica de la compañía: Personas + Sistemas y procesos = Rentabilidad.
 3. MEGA 2030 acordada en la sesión 1:
    - Industrial: rentabilidad operacional 12 % y neta 5 %; ventas USD 35 M y financiación USD 5 M.
-   - Consumo Masivo: rentabilidad operacional 12 % y neta 10 %; ventas COP 250.000 M (≈ USD 70 M) y financiación ≈ USD 3 M.
-4. Hitos 2027 de Sistemas y procesos acordados: mapa de conocimiento tributario en países de expansión; proceso de acompañamiento de internacionalización; blindaje tributario.
+   - Consumo Masivo: rentabilidad operacional 12 % y neta 10 %; ventas USD 70 M y financiación USD 10 M.
+   - Sostenibilidad social y ambiental: sin meta todavía.
+   Lo que se habló por vertical: Consumo Masivo, más presencia en hard discount, internacionalización de los mercados, sistemas, logística y acercamiento con las personas. Industrial, crear soluciones como servicio y atraer talento muy especializado, con conocimiento técnico y del sector; en los modelos financieros se espera 40 % en soluciones integrales y 15 % en internacional.
+4. Hitos 2027 de Sistemas y procesos acordados (internacionalización; los planteó el área de costos y tributaria): mapa de conocimiento tributario en los países de expansión; proceso de acompañamiento a la internacionalización; blindaje tributario.
 5. Hitos 2027 a 2029 de los demás focos: POR DEFINIR (ver el tablero de MEGA e hitos).
 6. Sesión 1: la llevaron los líderes de Industrial y Consumo Masivo, que aportaron la MEGA de cada vertical (visiones realineadas y nuevas renuncias). Es la única claridad estratégica y ya es de dominio de todo el equipo corporativo. La sesión evidenció la necesidad de articularnos mejor y de tener un lenguaje común.
 7. Sesión 2: la llevan los demás gerentes, con sus aportes y reflexiones desde su gerencia y desde el liderazgo corporativo que asumen.
