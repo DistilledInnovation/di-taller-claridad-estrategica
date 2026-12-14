@@ -1,4 +1,4 @@
-# 02 · Lo que dijo la IA: la claridad hasta hoy
+# 02 · La claridad hasta hoy
 
 ### [prompt] claridad-estrategica · La claridad estratégica en una página
 > Es el texto que el grupo lee antes de conversar. Inserta la ficha, el tablero y la claridad por vertical.
